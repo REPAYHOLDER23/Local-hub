@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Location Share</title>
+<style>
+body{background:#101820;color:white;font-family:Arial;text-align:center;padding:35px 18px}
+.box{max-width:400px;margin:50px auto;background:#202c38;padding:25px;border-radius:18px}
+button{background:#16a765;color:white;border:0;padding:15px 25px;border-radius:10px;font-size:17px;margin:12px}
+a{color:#70c7ff;display:block;margin:18px}
+</style>
+</head>
+<body>
+<div class="box">
+<h2>send your location </h2>
+<p>पाने के लिए नीचे बटन दबाएँ और अनुमति दें।</p>
+<button onclick="getLocation()">मेरी लोकेशन भेजें</button>
+<p id="status"></p>
+<a id="map" target="_blank"></a>
+<a id="wa" style="display:none" target="_blank">WhatsApp पर लोकेशन भेजें</a>
+</div>
+<script>
+function getLocation(){
+ const s=document.getElementById("status");
+ s.textContent="लोकेशन प्राप्त हो रही है...";
+ if(!navigator.geolocation){
+ s.textContent="आपका ब्राउज़र लोकेशन सपोर्ट नहीं करता।";return;
+ }
+ navigator.geolocation.getCurrentPosition(pos=>{
+ const lat=pos.coords.latitude;
+ const lon=pos.coords.longitude;
+ const url="https://www.google.com/maps?q="+lat+","+lon;
+ document.getElementById("map").href=url;
+ document.getElementById("map").textContent="Google Maps पर लोकेशन देखें";
+ const msg="मेरी वर्तमान लोकेशन: "+url;
+ document.getElementById("wa").href="https://wa.me/?text="+encodeURIComponent(msg);
+ document.getElementById("wa").style.display="block";
+ s.textContent="लोकेशन मिल गई! अब WhatsApp पर भेजें।";
+ },()=>{
+ s.textContent="please allow your location। Location चालू करके अनुमति दें।";
+ },{enableHighAccuracy:true,timeout:20000});
+}
+</script>
+</body>
+</html>
